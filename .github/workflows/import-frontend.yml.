@@ -1,0 +1,43 @@
+
+name: Import Lumabela Frontend
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout destination repository
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Checkout updated frontend
+        uses: actions/checkout@v4
+        with:
+          repository: Hyellafiya/lumabela-frontend
+          ref: main
+          path: _frontend_source
+
+      - name: Copy frontend into frontend directory
+        run: |
+          mkdir -p frontend
+          rsync -a --delete --exclude='.git' _frontend_source/ frontend/
+          rm -rf _frontend_source
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/
+          if ! git diff --cached --quiet; then
+            git commit -m "Add updated Lumabela frontend"
+            git push origin HEAD:master
+          else
+            echo "No frontend changes to commit."
+          fi
