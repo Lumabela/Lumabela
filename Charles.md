@@ -3,8 +3,6 @@
 > Owner: Charles Hyellafiya Jeremiah  
 > Area: Frontend, UI/UX, client-side architecture, responsive experience  
 > Project: Lumabela  
-> Repository: https://github.com/Hyellafiya/lumabela-frontend  
-> Live frontend: https://lumabela-frontend.vercel.app  
 > Status: Living decision log
 
 ---
@@ -14,15 +12,12 @@
 This file records the decisions, standards, assumptions, and implementation notes that Charles owns for the Lumabela frontend.
 
 - This is Charles's independent frontend source of truth.
-- It is separate from Goodness's `context.md`. Do not edit, rename, replace, or copy over Goodness's file.
-- Goodness's `context.md` remains the source of truth for decisions recorded there, especially backend-owned decisions.
 - This file governs frontend implementation decisions made by Charles. Where a decision crosses frontend and backend boundaries, record the frontend requirement here and coordinate the contract with the relevant owner.
 - If a decision changes, add a dated entry to the decision log. Do not silently erase important history.
 - A recorded decision is not proof that a feature is implemented. Use the implementation status labels in this document.
 
 ## 2. Product understanding
 
-Lumabela is an independent product. Do not present it as a product, subsidiary, or service of AIOWtech.
 
 The product direction is **Shopify for educators**: give educators the tools to create and operate their own branded online academies, publish courses, manage learners, and run their education business from one platform.
 
@@ -303,4 +298,4 @@ Whenever a frontend decision is made or changed:
 6. Update the relevant status in the open-decisions table.
 7. Keep this file consistent with the actual repository. If implementation differs from the decision, record the gap instead of pretending it is complete.
 
-**This document belongs to Charles's frontend work. Goodness's `context.md` must remain untouched.**
+**This document belongs to Charles's frontend work.**
