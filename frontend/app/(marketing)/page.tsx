@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  ArrowRight, BadgeCheck, Banknote, BookOpen, Building2, Check, CreditCard,
+  ArrowRight, BadgeCheck, BookOpen, Building2, Check,
   FileText, Globe2, Layers, LockKeyhole, Palette, Smartphone,
   Users, UserRound,
 } from "lucide-react";
@@ -201,9 +201,9 @@ function EnrolmentCard() {
       </div>
       <div className="mt-4 space-y-3">
         {[
-          ["Free course", "Active enrolment", "bg-success-soft text-success"],
-          ["Paid course", "Pending review", "bg-warning-soft text-warning"],
-          ["After verification", "Approved by educator", "bg-primary-soft text-primary"],
+          ["New request", "Awaiting review", "bg-warning-soft text-warning"],
+          ["Approved", "Learner has access", "bg-success-soft text-success"],
+          ["Rejected", "Access not granted", "bg-surface text-muted-foreground"],
         ].map(([label, status, style]) => (
           <div key={label} className="flex items-center justify-between gap-3 border-b pb-3 last:border-0 last:pb-0">
             <span className="text-xs">{label}</span>
@@ -218,10 +218,9 @@ function EnrolmentCard() {
 export default function MarketingPage() {
   const capabilities = [
     [Palette, "Branded academy", "Create a public academy page with your name, description, logo and brand colour."],
-    [BookOpen, "Courses", "Create, edit, price and publish courses for your learners."],
+    [BookOpen, "Courses", "Create, organise and publish courses for your learners."],
     [FileText, "Course materials", "Attach private documents, slides, images, audio and external learning links."],
-    [Users, "Enrolments", "Manage free enrolments and review paid-course requests."],
-    [Banknote, "Direct bank transfer", "Students use your configured bank details; you verify transfers and approve enrolments."],
+    [Users, "Enrolments", "Review learner requests and manage course access."],
   ] as const;
 
   const principles = [
@@ -296,41 +295,9 @@ export default function MarketingPage() {
 
       <div className="border-t">
         <Feature id="academy" eyebrow="Your academy" title="Give your teaching a home of its own" description="Create a public-facing academy profile that reflects your identity. Add your academy details and branding, then share its page with learners." bullets={["Academy name, description and public slug", "Logo and brand colour", "Published or draft academy status", "A shareable home for your courses"]} visual={<AcademyCard />} />
-        <Feature id="courses" flip eyebrow="Course management" title="Organise your knowledge into courses" description="Create courses, set a price, add learning materials and choose when each course is ready to publish." bullets={["Create and edit course details", "Set free or paid course prices", "Attach documents and learning links", "Keep drafts separate from published courses"]} visual={<CourseCard />} />
-        <Feature id="enrolments" eyebrow="Learner access" title="Keep enrolment decisions clear and accountable" description="Free enrolments can become active directly. Paid-course requests stay pending until you verify the bank transfer and approve or reject the request." bullets={["Unique payment reference for paid enrolments", "Educator-controlled transfer verification", "Clear pending, active and rejected states", "Course access follows confirmed enrolment status"]} visual={<EnrolmentCard />} />
+        <Feature id="courses" flip eyebrow="Course management" title="Organise your knowledge into courses" description="Create courses, add learning materials and choose when each course is ready to publish." bullets={["Create and edit course details", "Organise course content and lessons", "Attach documents and learning links", "Keep drafts separate from published courses"]} visual={<CourseCard />} />
+        <Feature id="enrolments" eyebrow="Learner access" title="Manage learner enrolments with clarity" description="Review enrolment requests, decide who can join your courses and keep learner access organised." bullets={["Review incoming learner requests", "Approve or reject enrolments", "See clear enrolment statuses", "Manage access to course materials"]} visual={<EnrolmentCard />} />
       </div>
-
-      <section className="border-y bg-surface/50">
-        <div className="container grid gap-10 py-16 sm:py-20 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-          <div>
-            <p className="eyebrow mb-3 text-primary">Payments stay transparent</p>
-            <h2 className="display text-[2.1rem] sm:text-[2.75rem]">Your learners pay you directly. You stay in control.</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">For paid courses, Lumabela displays the educator's configured bank details and a unique payment reference. The educator checks the transfer in their own bank app and approves or rejects the enrolment. Lumabela does not hold funds or process card payments in Pilot v1.0.</p>
-            <Button asChild variant="outline" className="mt-6"><Link href="/product">See how enrolments work <ArrowRight /></Link></Button>
-          </div>
-          <Card className="p-5 shadow-soft sm:p-7">
-            <div className="flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary-soft text-primary"><Banknote className="h-5 w-5" /></span>
-              <div><p className="text-sm font-semibold">Direct transfer flow</p><p className="text-xs text-muted-foreground">A simple, educator-controlled process</p></div>
-            </div>
-            <div className="mt-6 space-y-4">
-              {[
-                ["01", "Learner requests enrolment", "A pending request is created for a paid course."],
-                ["02", "Learner receives payment details", "Bank details, amount and a unique reference are shown."],
-                ["03", "Educator verifies the transfer", "The educator checks their bank app independently."],
-                ["04", "Enrolment is approved or rejected", "Course access follows the resulting enrolment status."],
-              ].map(([number, title, description], index) => (
-                <div key={number} className="flex gap-3">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border bg-background text-xs font-semibold text-primary">{number}</span>
-                  <div className="min-w-0 flex-1 border-b pb-4 last:border-0 last:pb-0">
-                    <p className="text-sm font-medium">{title}</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Card>
-        </div>
-      </section>
 
       <section className="container py-16 sm:py-24">
         <SectionHeading align="center" eyebrow="How it works" title="From educator to academy owner" description="A straightforward path to setting up your public academy and opening your courses to learners." />
@@ -361,8 +328,6 @@ export default function MarketingPage() {
             <div className="divide-y rounded-2xl border bg-card px-5">
               {[
                 ["Do I need technical skills?", "No. You can create your academy profile, add your branding and manage courses through the Lumabela interface."],
-                ["Can I publish paid courses?", "Yes. You can set a course price. For Pilot v1.0, learners pay the educator directly by bank transfer and the educator verifies the transfer."],
-                ["Does Lumabela process or hold payments?", "No. Lumabela does not hold funds or process card payments in Pilot v1.0. It supports a direct bank-transfer enrolment workflow."],
                 ["How do learners access course materials?", "Course materials are protected and access is governed by academy ownership and confirmed course enrolment."],
               ].map(([question, answer]) => (
                 <details key={question} className="group py-4">
