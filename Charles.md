@@ -244,6 +244,14 @@ Do not mark a feature IMPLEMENTED just because its screen exists. The behaviour 
 
 Append new decisions at the top of this section. Include the date, decision, reason, impact, and status. Use the exact date on which the team makes the decision.
 
+
+### 2026-12-13 — Refresh the public landing page
+
+- **Status:** IMPLEMENTED
+- **Decision:** Replace the marketing home page in `frontend/app/(marketing)/page.tsx` with the academy-focused landing-page design transferred from the separate frontend reference repository, adapted to the Lumabela Pilot v1.0 scope.
+- **Reason:** Give the public site a clearer, more complete presentation of the educator-first academy product while retaining the existing monorepo, frontend framework, navigation, and backend.
+- **Impact:** The page now highlights academy branding, course publishing, course materials, enrolments, and the direct bank-transfer workflow. It does not claim AI, analytics, payment processing, or other deferred capabilities are available.
+
 ### 2026-12-12 — Separate frontend source of truth
 
 - **Status:** DECIDED
