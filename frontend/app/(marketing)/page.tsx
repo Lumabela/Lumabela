@@ -1,8 +1,8 @@
 import Link from "next/link";
 import {
   ArrowRight, BadgeCheck, Banknote, BookOpen, Building2, Check, CreditCard,
-  FileText, Globe2, Layers, LockKeyhole, Palette, ShieldCheck, Smartphone,
-  Users, UserRound, Wallet,
+  FileText, Globe2, Layers, LockKeyhole, Palette, Smartphone,
+  Users, UserRound,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -49,7 +49,7 @@ function WorkspacePreview() {
             ["Courses", BookOpen],
             ["Materials", FileText],
             ["Enrolments", Users],
-          ].map(([label, Icon], index) => {
+          ].map(([label, Icon]) => {
             const ItemIcon = Icon as typeof Building2;
             return (
               <div key={label as string} className={`mb-1 flex items-center gap-2 rounded-lg px-2.5 py-2 text-[0.7rem] ${index === 0 ? "bg-card font-medium text-foreground shadow-xs" : "text-muted-foreground"}`}>
