@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import type { Academy, Course, Enrolment, Profile } from "@/types";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 
@@ -13,6 +13,7 @@ interface StoreValue {
   courses: Course[];
   enrolments: Enrolment[];
   hydrated: boolean;
+  loadError: string | null;
   refresh: () => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -26,6 +27,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [courses, setCourses] = React.useState<Course[]>([]);
   const [enrolments, setEnrolments] = React.useState<Enrolment[]>([]);
   const [hydrated, setHydrated] = React.useState(false);
+  const [loadError, setLoadError] = React.useState<string | null>(null);
 
   const refresh = React.useCallback(async () => {
     const supabase = getSupabaseBrowserClient();
@@ -43,21 +45,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setAcademy(null);
       setCourses([]);
       setEnrolments([]);
+      setLoadError(null);
       return;
     }
+    setLoadError(null);
     try {
       const [ownedAcademy, ownedCourses, myEnrolments] = await Promise.all([
-        api<Academy>("/academies/me").catch((error) => error.status === 404 ? null : Promise.reject(error)),
-        api<Course[]>("/courses/mine").catch((error) => error.status === 404 ? [] : Promise.reject(error)),
-        api<Enrolment[]>("/enrolments/me").catch(() => []),
+        api<Academy>("/academies/me").catch((error) => error instanceof ApiError && error.status === 404 ? null : Promise.reject(error)),
+        api<Course[]>("/courses/mine").catch((error) => error instanceof ApiError && error.status === 404 ? [] : Promise.reject(error)),
+        api<Enrolment[]>("/enrolments/me"),
       ]);
       setAcademy(ownedAcademy);
       setCourses(ownedCourses);
       setEnrolments(myEnrolments);
-    } catch {
+    } catch (error) {
       setAcademy(null);
       setCourses([]);
       setEnrolments([]);
+      setLoadError(error instanceof Error ? error.message : "Could not load your Lumabela data.");
     }
   }, []);
 
@@ -82,11 +87,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setAcademy(null);
     setCourses([]);
     setEnrolments([]);
+    setLoadError(null);
   }, []);
 
   const value = React.useMemo(
-    () => ({ user, profile, academy, courses, enrolments, hydrated, refresh, signOut }),
-    [user, profile, academy, courses, enrolments, hydrated, refresh, signOut],
+    () => ({ user, profile, academy, courses, enrolments, hydrated, loadError, refresh, signOut }),
+    [user, profile, academy, courses, enrolments, hydrated, loadError, refresh, signOut],
   );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

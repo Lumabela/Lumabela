@@ -20,7 +20,7 @@ export const studentNav = [
 ];
 
 export function StudentShell({ children }: { children: React.ReactNode }) {
-  const { profile, hydrated, user, signOut } = useStore();
+  const { profile, hydrated, user, signOut, loadError, refresh } = useStore();
   const pathname = usePathname() ?? "";
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -70,7 +70,17 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
           </DropdownMenu>
         </header>
         <main id="main" className="mx-auto w-full max-w-[1180px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          {hydrated ? children : <LoadingScreen />}
+          {hydrated ? (
+            <>
+              {loadError && (
+                <div role="alert" className="mb-5 flex flex-col gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+                  <p>{loadError}</p>
+                  <Button size="sm" variant="outline" onClick={() => void refresh()}>Retry</Button>
+                </div>
+              )}
+              {children}
+            </>
+          ) : <LoadingScreen />}
         </main>
       </div>
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>

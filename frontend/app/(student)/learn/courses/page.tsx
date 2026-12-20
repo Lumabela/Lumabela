@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { EmptyState, PageHeader, StatusBadge } from "@/components/shared/ui-bits";
+import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
 
 export default function StudentCoursesPage() {
@@ -19,6 +20,11 @@ export default function StudentCoursesPage() {
             <Card key={enrolment.id} className="p-5">
               <div className="flex items-start justify-between gap-3"><h2 className="font-semibold">Course {enrolment.course_id}</h2><StatusBadge status={enrolment.status} /></div>
               {enrolment.payment_reference && <p className="mt-2 text-sm text-muted-foreground">Payment reference: <span className="font-mono">{enrolment.payment_reference}</span></p>}
+              {enrolment.status === "active" && (
+                <Button asChild size="sm" className="mt-4">
+                  <Link href={`/learn/courses/${enrolment.course_id}`}>Open course</Link>
+                </Button>
+              )}
             </Card>
           ))}
         </div>

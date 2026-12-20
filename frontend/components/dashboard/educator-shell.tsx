@@ -64,7 +64,7 @@ function AcademySwitcher({ collapsed }: { collapsed: boolean }) {
 }
 
 export function EducatorShell({ children }: { children: React.ReactNode }) {
-  const { profile, academy, hydrated, user, signOut } = useStore();
+  const { profile, academy, hydrated, user, signOut, loadError, refresh } = useStore();
   const router = useRouter();
   const pathname = usePathname();
   const [collapsed, setCollapsed] = React.useState(false);
@@ -125,7 +125,17 @@ export function EducatorShell({ children }: { children: React.ReactNode }) {
           </DropdownMenu>
         </header>
         <main id="main" className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          {hydrated ? children : <LoadingScreen />}
+          {hydrated ? (
+            <>
+              {loadError && (
+                <div role="alert" className="mb-5 flex flex-col gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+                  <p>{loadError}</p>
+                  <Button size="sm" variant="outline" onClick={() => void refresh()}>Retry</Button>
+                </div>
+              )}
+              {children}
+            </>
+          ) : <LoadingScreen />}
         </main>
       </div>
     </div>
