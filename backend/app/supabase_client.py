@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Annotated
 
 import jwt
@@ -18,10 +19,39 @@ class CurrentUser:
     token: str
 
 
+@lru_cache(maxsize=1)
+def _get_jwk_client() -> jwt.PyJWKClient:
+    jwks_url = f"{settings.supabase_url.rstrip('/')}/auth/v1/.well-known/jwks.json"
+    return jwt.PyJWKClient(jwks_url)
+
+
+def _decode_supabase_jwt(token: str) -> dict:
+    header = jwt.get_unverified_header(token)
+    alg = header.get("alg", "")
+
+    if alg == "HS256":
+        if not settings.supabase_jwt_secret:
+            raise jwt.InvalidTokenError("HS256 token received but SUPABASE_JWT_SECRET is not set.")
+        return jwt.decode(
+            token,
+            settings.supabase_jwt_secret,
+            algorithms=["HS256"],
+            audience="authenticated",
+        )
+
+    signing_key = _get_jwk_client().get_signing_key_from_jwt(token).key
+    return jwt.decode(
+        token,
+        signing_key,
+        algorithms=["ES256", "RS256"],
+        audience="authenticated",
+    )
+
+
 def get_current_user(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)],
 ) -> CurrentUser:
-    """Validate Supabase JWT and return the authenticated user."""
+    """Validate Supabase JWT (JWKS ES256/RS256 or legacy HS256) and return user."""
     if not credentials or credentials.scheme.lower() != "bearer":
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -30,12 +60,7 @@ def get_current_user(
 
     token = credentials.credentials
     try:
-        payload = jwt.decode(
-            token,
-            settings.supabase_jwt_secret,
-            algorithms=["HS256"],
-            audience="authenticated",
-        )
+        payload = _decode_supabase_jwt(token)
     except jwt.PyJWTError as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

@@ -7,8 +7,8 @@ class Settings(BaseSettings):
     supabase_url: str
     supabase_anon_key: str
     supabase_service_role_key: str
-    supabase_jwt_secret: str
-    allowed_origins: str = "http://localhost:5173"
+    supabase_jwt_secret: str | None = None
+    allowed_origins: str = "http://localhost:3000,https://lumabela-frontend.vercel.app"
     environment: str = "development"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
