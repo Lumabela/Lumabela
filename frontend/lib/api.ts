@@ -25,8 +25,9 @@ export async function api<T>(
   init: RequestInit = {},
   authenticated = true,
 ): Promise<T> {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
-  if (!baseUrl) throw new ApiError(500, "The Lumabela API URL is not configured.");
+  // Use the configured API origin for local development. On Vercel Services,
+  // leave NEXT_PUBLIC_API_URL unset so same-origin requests route to FastAPI.
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
 
   const headers = new Headers(init.headers);
   if (!headers.has("Content-Type") && init.body) headers.set("Content-Type", "application/json");
