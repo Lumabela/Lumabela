@@ -114,6 +114,24 @@ Observed in the cloned monorepo:
 Append new entries at the top. Include date, workflow,
 what was tested, result, and status.
 
+### 2026-12-21 — Student material access slice
+- Status: PROPOSED (code complete, real download test pending Supabase keys)
+- Gap found: backend had GET /courses/{id}/materials and
+  GET /materials/{id}/download-url, but student portal never called
+  them. Approved students could not access any materials.
+  Student page also showed raw course_id UUID instead of title.
+- Added frontend/components/student-portal/course-materials.tsx:
+  active enrolment loads materials, file opens via signed_url,
+  link opens external_url, pending/rejected show status message
+  with no materials request. Loading/empty/error states included.
+- Wired into frontend/app/(student)/learn/courses/page.tsx (2 lines).
+- Backend GET /enrolments/me now joins courses(title, slug,
+  academies(name, slug)) so student sees course + academy name.
+  Frontend Enrolment type updated with optional courses field.
+- Verified: frontend typecheck passes, backend pytest 7/7.
+- Not yet verified: real signed URL download with live Supabase
+  and a real active enrolment. Do not mark IMPLEMENTED until then.
+
 ### 2026-12-21 — Local setup and first integration baseline
 - Status: IMPLEMENTED
 - Environment: Ubuntu, Node v22.24.0, npm 10.9.9, Python 3.14.4, Zed

@@ -125,7 +125,7 @@ def list_my_enrolments(
 ) -> list[dict]:
     res = (
         db.table("enrolments")
-        .select("*")
+        .select("*, courses(title, slug, academies(name, slug))")
         .eq("student_id", user.id)
         .order("created_at", desc=True)
         .execute()

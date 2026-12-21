@@ -63,6 +63,11 @@ export interface Enrolment {
   enrolled_at: string | null;
   created_at: string;
   updated_at: string;
+  courses?: {
+    title: string;
+    slug: string;
+    academies?: { name: string; slug: string } | null;
+  } | null;
 }
 
 export interface Profile {

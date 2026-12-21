@@ -5,6 +5,7 @@ import { BookOpen } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { EmptyState, PageHeader, StatusBadge } from "@/components/shared/ui-bits";
 import { useStore } from "@/lib/store";
+import { CourseMaterials } from "@/components/student-portal/course-materials";
 
 export default function StudentCoursesPage() {
   const { enrolments } = useStore();
@@ -17,8 +18,9 @@ export default function StudentCoursesPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           {enrolments.map((enrolment) => (
             <Card key={enrolment.id} className="p-5">
-              <div className="flex items-start justify-between gap-3"><h2 className="font-semibold">Course {enrolment.course_id}</h2><StatusBadge status={enrolment.status} /></div>
+              <div className="flex items-start justify-between gap-3"><div><h2 className="font-semibold">{enrolment.courses?.title ?? "Course"}</h2>{enrolment.courses?.academies?.name && <p className="mt-1 text-sm text-muted-foreground">{enrolment.courses.academies.name}</p>}</div><StatusBadge status={enrolment.status} /></div>
               {enrolment.payment_reference && <p className="mt-2 text-sm text-muted-foreground">Payment reference: <span className="font-mono">{enrolment.payment_reference}</span></p>}
+              <CourseMaterials enrolment={enrolment} />
             </Card>
           ))}
         </div>
