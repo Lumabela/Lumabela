@@ -6,7 +6,7 @@
 ---
 
 ## 1. Team & Ownership
-- **Charles (Frontend):** React + TypeScript + Vite (Vercel) — public academy pages, educator workspace, student portal, mobile-first UI.
+- **Charles (Frontend):** Next.js + React + TypeScript (Vercel) — public academy pages, educator workspace, student portal, mobile-first UI.
 - **Goodness (Backend):** Python + FastAPI (Render / Railway) — Supabase schema, migrations, RLS policies, auth/permissions, file access security, API contracts.
 - **Solomon (Full-stack):** End-to-end vertical slices across frontend and backend, integration, and testing.
 
@@ -14,7 +14,7 @@
 
 ## 2. Repository & Tech Stack
 - **Repository:** Monorepo (`frontend/`, `backend/`, `supabase/`).
-- **Frontend:** React + TypeScript + Vite (Vercel).
+- **Frontend:** Next.js + React + TypeScript (Vercel).
 - **Backend:** Python + FastAPI, REST + JSON (Render / Railway).
 - **Database, Auth & Storage:** Supabase (PostgreSQL with RLS, Supabase Auth, Supabase Storage).
 - **Architecture:** Single multi-tenant modular monolith. Every academy-owned record must be traceable to an `academy_id`.
