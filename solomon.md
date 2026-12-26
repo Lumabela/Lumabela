@@ -114,6 +114,26 @@ Observed in the cloned monorepo:
 Append new entries at the top. Include date, workflow,
 what was tested, result, and status.
 
+### 2026-12-27 — Academy creation recovery slice
+- Status: PROPOSED (code complete, real test pending backend keys)
+- Gap found: POST /academies was only called from /get-started.
+  If Supabase email confirmation is on, signup returns no session,
+  academy name/slug are lost, and user is sent to /sign-in.
+  Studio empty state then linked back to /get-started signup form,
+  so a signed-in educator with no academy was stuck in a circle.
+  Same stuck state if backend failed during signup.
+- Fix: frontend/app/(educator)/studio/academy/page.tsx empty state
+  now shows a real create form (name + slug, same validation as
+  get-started) calling existing POST /academies, then refresh().
+  Store already maps GET /academies/me 404 to academy=null, so
+  page switches to academy settings after creation.
+- Verified: frontend typecheck passes.
+- Not yet verified: real creation with live Supabase session and
+  backend running with service role key + JWT secret from Goodness.
+- Also consolidated to one working copy: ~/Lumabela.
+  Removed salty-finch worktree, copied env files, reinstalled
+  frontend (npm ci) and backend (.venv, pytest 7/7).
+
 ### 2026-12-21 — Student material access slice
 - Status: PROPOSED (code complete, real download test pending Supabase keys)
 - Gap found: backend had GET /courses/{id}/materials and

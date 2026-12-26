@@ -16,6 +16,9 @@ import type { Academy, BankDetails } from "@/types";
 export default function AcademyPage() {
   const { academy, refresh } = useStore();
   const [saving, setSaving] = React.useState(false);
+  const [creating, setCreating] = React.useState(false);
+  const [createForm, setCreateForm] = React.useState({ name: "", slug: "" });
+  const [createErrors, setCreateErrors] = React.useState<Record<string, string>>({});
   const [form, setForm] = React.useState({
     name: "",
     description: "",
@@ -68,13 +71,49 @@ export default function AcademyPage() {
     }
   };
 
+  const createAcademy = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const nextErrors: Record<string, string> = {};
+    if (createForm.name.trim().length < 2) nextErrors.name = "Enter an academy name.";
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(createForm.slug)) nextErrors.slug = "Use lowercase letters, numbers and hyphens.";
+    setCreateErrors(nextErrors);
+    if (Object.keys(nextErrors).length) return;
+    setCreating(true);
+    try {
+      await api<Academy>("/academies", {
+        method: "POST",
+        body: JSON.stringify({ name: createForm.name.trim(), slug: createForm.slug }),
+      });
+      await refresh();
+      toast.success("Academy created");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not create academy.");
+    } finally {
+      setCreating(false);
+    }
+  };
+
   if (!academy) {
     return (
       <div>
         <PageHeader eyebrow="My Academy" title="Create your academy" description="Create an academy before adding courses." />
         <Card className="p-5">
-          <p className="text-sm text-muted-foreground">No academy is linked to this account yet.</p>
-          <Button asChild className="mt-4"><a href="/get-started">Create academy</a></Button>
+          <p className="text-sm text-muted-foreground">No academy is linked to this account yet. Create one to continue.</p>
+          <form onSubmit={createAcademy} noValidate className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="create-name">Academy name</Label>
+              <Input id="create-name" className="mt-1.5" value={createForm.name} onChange={(event) => setCreateForm({ ...createForm, name: event.target.value })} />
+              {createErrors.name && <p className="mt-1 text-sm text-destructive">{createErrors.name}</p>}
+            </div>
+            <div>
+              <Label htmlFor="create-slug">Public slug</Label>
+              <Input id="create-slug" className="mt-1.5" value={createForm.slug} onChange={(event) => setCreateForm({ ...createForm, slug: event.target.value.toLowerCase() })} />
+              {createErrors.slug && <p className="mt-1 text-sm text-destructive">{createErrors.slug}</p>}
+            </div>
+            <Button type="submit" className="sm:col-span-2" disabled={creating}>
+              {creating ? <Loader2 className="animate-spin" /> : null} Create academy
+            </Button>
+          </form>
         </Card>
       </div>
     );
