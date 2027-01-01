@@ -16,6 +16,27 @@ export default function GetStartedPage() {
   const [form, setForm] = React.useState({ name: "", email: "", password: "", academyName: "", slug: "" });
   const [errors, setErrors] = React.useState<Record<string, string>>({});
   const [loading, setLoading] = React.useState(false);
+  const [checkingSession, setCheckingSession] = React.useState(true);
+
+  React.useEffect(() => {
+    let active = true;
+    const checkSession = async () => {
+      const supabase = getSupabaseBrowserClient();
+      if (!supabase) {
+        if (active) setCheckingSession(false);
+        return;
+      }
+      const { data } = await supabase.auth.getSession();
+      if (!active) return;
+      if (data.session) {
+        router.replace("/studio/academy/create");
+        return;
+      }
+      setCheckingSession(false);
+    };
+    void checkSession();
+    return () => { active = false; };
+  }, [router]);
 
   const set = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
 
@@ -66,6 +87,10 @@ export default function GetStartedPage() {
       setLoading(false);
     }
   };
+
+  if (checkingSession) {
+    return <div className="w-full max-w-xl py-12 text-center text-sm text-muted-foreground">Checking your account…</div>;
+  }
 
   return (
     <div className="w-full max-w-xl">

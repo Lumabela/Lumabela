@@ -74,7 +74,7 @@ export default function AcademyPage() {
         <PageHeader eyebrow="My Academy" title="Create your academy" description="Create an academy before adding courses." />
         <Card className="p-5">
           <p className="text-sm text-muted-foreground">No academy is linked to this account yet.</p>
-          <Button asChild className="mt-4"><a href="/get-started">Create academy</a></Button>
+          <Button asChild className="mt-4"><a href="/studio/academy/create">Create academy</a></Button>
         </Card>
       </div>
     );
